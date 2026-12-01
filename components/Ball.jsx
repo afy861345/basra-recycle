@@ -31,7 +31,7 @@ const Ball = (props) => {
 const BallCanvas = ({ icon }) => {
     return (
         <Canvas
-            frameloop='demand'
+            frameloop='always'
             dpr={[1, 1.25]}
             gl={{ antialias: false, powerPreference: 'low-power' }}
 
