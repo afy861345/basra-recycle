@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber';
-import React, { Suspense } from 'react'
-import { Decal, Float, OrbitControls, Preload, useTexture } from '@react-three/drei';
-import CanvasLoader from './Loading';
+import { Suspense, useState } from 'react';
+import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
+
 const Ball = (props) => {
     const [decal] = useTexture([props.imgUrl]);
 
@@ -28,22 +28,39 @@ const Ball = (props) => {
         </Float>
     );
 };
-const BallCanvas = ({ icon }) => {
+const BallCanvas = ({ technologies }) => {
+    const [eventSource, setEventSource] = useState(null);
+
     return (
-        <Canvas
-            frameloop='always'
-            dpr={[1, 1.25]}
-            gl={{ antialias: false, powerPreference: 'low-power' }}
-
-        >
-            <Suspense fallback={null}>
-                <OrbitControls enableZoom={false} />
-                <Ball imgUrl={icon} />
-
-            </Suspense>
-
-            <Preload all />
-        </Canvas>
+        <div ref={setEventSource} className='relative'>
+            {eventSource && (
+                <Canvas
+                    eventSource={eventSource}
+                    frameloop='always'
+                    dpr={[1, 1.25]}
+                    gl={{ antialias: false, powerPreference: 'low-power' }}
+                    style={{
+                        position: 'absolute',
+                        inset: 0,
+                        width: '100%',
+                        height: '100%',
+                        pointerEvents: 'none',
+                    }}
+                >
+                    <View.Port />
+                    <OrbitControls domElement={eventSource} enableZoom={false} />
+                </Canvas>
+            )}
+            <div className='flex flex-row flex-wrap justify-center gap-10'>
+                {technologies.map((technology) => (
+                    <View className='h-60 w-60' key={technology.name}>
+                        <Suspense fallback={null}>
+                            <Ball imgUrl={technology.icon} />
+                        </Suspense>
+                    </View>
+                ))}
+            </div>
+        </div>
     );
 };
 
