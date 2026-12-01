@@ -20,7 +20,9 @@ const EarthCanvas = () => {
       frameloop="always"
       dpr={[1, 1.25]}
       gl={{ antialias: false, powerPreference: "low-power" }}
-     
+      style={{
+        touchAction: "pan-y",
+      }}
       camera={{
         fov: 45,
         near: 0.1,
