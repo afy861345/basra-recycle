@@ -1,4 +1,4 @@
-We'dimport { Canvas } from '@react-three/fiber';
+import { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
@@ -6,10 +6,10 @@ const Ball = (props) => {
   const [decal] = useTexture([props.imgUrl]);
 
   return (
-    <Float speed={1.75} rotationIntensity={1} floatIntensity={2}>
-      <ambientLight intensity={0.25} />
-      <directionalLight position={[0, 0, 0.05]} />
-      <mesh castShadow receiveShadow scale={2.75}>
+    <Float speed={1.2} rotationIntensity={0.75} floatIntensity={0.6}>
+      <ambientLight intensity={0.45} />
+      <directionalLight position={[0, 0, 5]} intensity={1} />
+      <mesh castShadow receiveShadow scale={2.35}>
         <icosahedronGeometry args={[1, 1]} />
         <meshStandardMaterial
           color="#fff8eb"
@@ -39,17 +39,18 @@ const BallCanvas = ({ technologies }) => {
         style={{
           position: 'absolute',
           inset: 0,
-          width: '80%',
+          width: '100%',
           height: '100%',
           pointerEvents: 'none',
           touchAction: 'pan-y',
+          zIndex: 0,
         }}
       >
         <View.Port />
         <OrbitControls enableZoom={false} enablePan={false} />
       </Canvas>
 
-      <div className="flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
+      <div className="relative z-10 flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
         {technologies.map((technology) => (
           <View className="h-60 w-60 touch-pan-y" key={technology.name}>
             <Suspense fallback={null}>
