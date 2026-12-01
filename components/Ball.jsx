@@ -33,21 +33,6 @@ const BallCanvas = ({ technologies }) => {
     return (
         <div className='relative'>
 
-            <Canvas
-                frameloop='demand'
-                dpr={[1, 1.25]}
-                gl={{ antialias: false, powerPreference: 'low-power' }}
-                style={{
-                    position: 'absolute',
-                    inset: 0,
-                    width: '100%',
-                    height: '100%',
-                    pointerEvents: 'none',
-                }}
-            >
-                <View.Port />
-                <OrbitControls enableZoom={false} />
-            </Canvas>
 
             <div className='flex flex-row flex-wrap justify-center gap-10'>
                 {technologies.map((technology) => (
