@@ -47,7 +47,7 @@ const BallCanvas = ({ technologies }) => {
         }}
       >
         <View.Port />
-        <OrbitControls enableZoom={false} enablePan={false} enableRotate/>
+        <OrbitControls enableZoom={false} enablePan={false} enableRotate = {true} />
       </Canvas>
 
       <div className="relative z-10 flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
