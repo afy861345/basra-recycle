@@ -43,8 +43,8 @@ export default function HeaderLogo3D() {
         <div className="w-14 h-14 sm:w-20 sm:h-20 shrink-0 cursor-pointer">
             <Canvas
                 camera={{ position: [0, 0, 4.5], fov: 45 }}
-                dpr={[1, 2]}
-                gl={{ antialias: true }}
+                dpr={[1, 1.25]}
+                gl={{ antialias: false, powerPreference: "low-power" }}
             >
                 <OrbitControls enableRotate />
                 <ambientLight intensity={0.7} />
