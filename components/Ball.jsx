@@ -34,7 +34,6 @@ const BallCanvas = ({ technologies }) => {
         <div className='relative'>
 
             <Canvas
-                eventSource={eventSource}
                 frameloop='always'
                 dpr={[1, 1.25]}
                 gl={{ antialias: false, powerPreference: 'low-power' }}
