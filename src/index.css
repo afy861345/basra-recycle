@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #050816;
+  --color-secondary: #aaa6c3;
+  --color-tertiary: #151030;
+  --color-black-100: #100d25;
+  --color-black-200: #090325;
+  --color-white-100: #f3f3f3;
+  --boxShadow-card: 0px 35px 120px -15px #211e35;
+  /* --screens-xs: 450px; */
+
+  --breakpoint-xs: 480px; 
+
+  --background-image-hero-pattern: url("/src/assets/herobg.png");
+}
+
+.canvas-loader {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgb(241 241 241 / 25%);
+  border-top-color: #f1f1f1;
+  border-radius: 50%;
+  animation: canvas-loader-spin 0.8s linear infinite;
+}
+
+@keyframes canvas-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.c-space {
+  @apply sm:px-10 px-5;
+}
+
+.head-text {
+  @apply sm:text-4xl text-3xl font-semibold;
+}
+
+.nav-ul {
+  @apply relative z-20 flex flex-col items-stretch gap-1 lg:flex-row lg:items-center lg:gap-2 xl:gap-4;
+}
+
+.nav-li {
+  @apply w-full rounded-md px-4 py-2 text-neutral-300 transition-colors hover:bg-neutral-800 hover:text-white lg:w-auto lg:px-2;
+}
+
+.nav-li_a {
+  @apply block text-base transition-colors lg:text-sm;
+}
+
+.nav-sidebar {
+  @apply absolute left-0 right-0 top-full z-20 mx-auto overflow-y-auto rounded-b-lg bg-neutral-900/95 shadow-lg backdrop-blur-sm transition-all duration-300 ease-in-out lg:hidden;
+}
+
+.hero-title {
+  @apply text-center font-semibold text-3xl text-gray-100 opacity-0 max-md:mb-10
+}
+
+.btn {
+  @apply px-7 py-2 rounded-3xl bg-blue-400 my-5 hover:bg-transparent border border-transparent hover:border hover:text-blue-500 hover:border-blue-300 text-xl text-center
+}
