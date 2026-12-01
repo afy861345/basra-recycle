@@ -26,13 +26,17 @@ const EarthCanvas = () => {
     window.addEventListener("resize", updateTouch);
     return () => window.removeEventListener("resize", updateTouch);
   }, []);
-  alert(isTouch)
+
   return (
     <Canvas
       shadows
-      frameloop='demand'
+      frameloop="always"
       dpr={[1, 1.25]}
       gl={{ antialias: false, powerPreference: "low-power" }}
+      style={{
+        touchAction: "pan-y",
+        pointerEvents: isTouch ? "none" : "auto",
+      }}
       camera={{
         fov: 45,
         near: 0.1,
