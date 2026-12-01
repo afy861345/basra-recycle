@@ -54,34 +54,7 @@ export const technologies = [
     name: "HTML 5",
     icon: "/assets/html.jpeg",
   },
-  {
-    name: "CSS 3",
-    icon: "/assets/css.png",
-  },
-  {
-    name: "JavaScript",
-    icon: "/assets/javascript.png",
-  },
-  {
-    name: "TypeScript",
-    icon: "/assets/typescript.png",
-  },
-  {
-    name: "React JS",
-    icon: "/assets/reactjs.png",
-  },
-  {
-    name: "Redux Toolkit",
-    icon: "/assets/redux.png",
-  },
-  {
-    name: "Tailwind CSS",
-    icon: "/assets/tailwind.png",
-  },
-  {
-    name: "Node JS",
-    icon: "/assets/nodejs.png",
-  },
+ 
   
 ];
 
