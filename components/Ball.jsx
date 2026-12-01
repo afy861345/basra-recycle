@@ -1,4 +1,4 @@
-import { Canvas } from '@react-three/fiber';
+We'dimport { Canvas } from '@react-three/fiber';
 import { Suspense } from 'react';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
@@ -33,13 +33,13 @@ const BallCanvas = ({ technologies }) => {
   return (
     <div className="relative touch-pan-y">
       <Canvas
-        frameloop="always"
+        frameloop="demand"
         dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: 'low-power' }}
         style={{
           position: 'absolute',
           inset: 0,
-          width: '100%',
+          width: '80%',
           height: '100%',
           pointerEvents: 'none',
           touchAction: 'pan-y',
