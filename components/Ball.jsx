@@ -46,7 +46,7 @@ const BallCanvas = ({ technologies }) => {
                 }}
             >
                 <View.Port />
-                <OrbitControls domElement={eventSource} enableZoom={false} />
+                <OrbitControls enableZoom={false} />
             </Canvas>
 
             <div className='flex flex-row flex-wrap justify-center gap-10'>
