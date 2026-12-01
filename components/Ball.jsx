@@ -1,6 +1,6 @@
+
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useRef, useState } from 'react';
-import * as THREE from 'three';
+import { Suspense, useEffect, useState } from 'react';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
 const Ball = (props) => {
@@ -31,41 +31,21 @@ const Ball = (props) => {
 };
 
 const BallCanvas = ({ technologies }) => {
-  const [orbitEnabled, setOrbitEnabled] = useState(true);
-  const startPos = useRef({ x: 0, y: 0 });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
 
-  const handleTouchStart = (e) => {
-    if (e.touches.length === 1) {
-      startPos.current = {
-        x: e.touches[0].clientX,
-        y: e.touches[0].clientY,
-      };
-      setOrbitEnabled(true);
-    }
-  };
-
-  const handleTouchMove = (e) => {
-    if (e.touches.length !== 1) return;
-    const dx = Math.abs(e.touches[0].clientX - startPos.current.x);
-    const dy = Math.abs(e.touches[0].clientY - startPos.current.y);
-
-    // If the finger moves mostly vertically, release OrbitControls so page scroll wins
-    if (dy > dx && dy > 8) {
-      setOrbitEnabled(false);
-    }
-  };
-
-  const handleTouchEnd = () => {
-    setOrbitEnabled(true);
-  };
+  useEffect(() => {
+    const checkTouch = () => {
+      setIsTouchDevice(
+        window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window
+      );
+    };
+    checkTouch();
+    window.addEventListener('resize', checkTouch);
+    return () => window.removeEventListener('resize', checkTouch);
+  }, []);
 
   return (
-    <div
-      className="relative touch-pan-y"
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-    >
+    <div className="relative touch-pan-y">
       <Canvas
         frameloop="demand"
         dpr={[1, 1.25]}
@@ -80,13 +60,9 @@ const BallCanvas = ({ technologies }) => {
       >
         <View.Port />
         <OrbitControls
-          enabled={orbitEnabled}
           enableZoom={false}
           enablePan={false}
-          touches={{
-            ONE: THREE.TOUCH.ROTATE,
-            TWO: THREE.TOUCH.DOLLY_ROTATE,
-          }}
+          enableRotate={!isTouchDevice}
         />
       </Canvas>
 
