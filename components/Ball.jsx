@@ -1,9 +1,9 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useState } from 'react';
-import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
-
-const Ball = ({ imgUrl }) => {
-    const [decal] = useTexture([imgUrl]);
+import React, { Suspense } from 'react'
+import { Decal, Float, OrbitControls, Preload, useTexture } from '@react-three/drei';
+import CanvasLoader from './Loading';
+const Ball = (props) => {
+    const [decal] = useTexture([props.imgUrl]);
 
     return (
         <Float speed={1.75} rotationIntensity={1} floatIntensity={2}>
@@ -28,39 +28,21 @@ const Ball = ({ imgUrl }) => {
         </Float>
     );
 };
-const BallCanvas = ({ technologies }) => {
-    const [eventSource, setEventSource] = useState(null);
-
+const BallCanvas = ({ icon }) => {
     return (
-        <div ref={setEventSource} className='relative'>
-            {eventSource && (
-                <Canvas
-                    eventSource={eventSource}
-                    frameloop='always'
-                    dpr={[1, 1.25]}
-                    gl={{ antialias: false, powerPreference: 'low-power' }}
-                    style={{
-                        position: 'absolute',
-                        inset: 0,
-                        width: '100%',
-                        height: '100%',
-                        pointerEvents: 'none',
-                    }}
-                >
-                    <View.Port />
-                    <OrbitControls domElement={eventSource} enableZoom={false} />
-                </Canvas>
-            )}
-            <div className='flex flex-row flex-wrap justify-center gap-10'>
-                {technologies.map((technology) => (
-                    <View className='h-60 w-60' key={technology.name}>
-                        <Suspense fallback={null}>
-                            <Ball imgUrl={technology.icon} />
-                        </Suspense>
-                    </View>
-                ))}
-            </div>
-        </div>
+        <Canvas
+            frameloop='demand'
+            dpr={[1, 2]}
+            gl={{ preserveDrawingBuffer: true }}
+        >
+            <Suspense fallback={null}>
+                <OrbitControls enableZoom={false} />
+                <Ball imgUrl={icon} />
+
+            </Suspense>
+
+            <Preload all />
+        </Canvas>
     );
 };
 
