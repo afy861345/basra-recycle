@@ -1,4 +1,5 @@
-import { Suspense, useRef, useState } from "react";
+import { Suspense } from "react";
+import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { Environment, OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import CanvasLoader from "./Loading";
@@ -11,49 +12,14 @@ const Earth = () => {
 };
 
 const EarthCanvas = () => {
-  const touchStart = useRef({ x: 0, y: 0 });
-  const [allowRotate, setAllowRotate] = useState(true);
-
-  const handleTouchStart = (e) => {
-    if (e.touches.length === 1) {
-      touchStart.current = {
-        x: e.touches[0].clientX,
-        y: e.touches[0].clientY,
-      };
-      setAllowRotate(true);
-    }
-  };
-
-  const handleTouchMove = (e) => {
-    if (e.touches.length === 1) {
-      const dx = Math.abs(e.touches[0].clientX - touchStart.current.x);
-      const dy = Math.abs(e.touches[0].clientY - touchStart.current.y);
-
-      // If moving mostly up/down, let the page scroll instead of locking onto rotation
-      if (dy > dx && dy > 10) {
-        setAllowRotate(false);
-      } else if (dx > dy && dx > 10) {
-        setAllowRotate(true);
-      }
-    }
-  };
-
   return (
-    <div
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      style={{
-        width: "100%",
-        height: "100%",
-        touchAction: "pan-y",
-        pointerEvents: allowRotate ? "auto" : "none",
-      }}
-    >
+    <div style={{ width: "100%", height: "100%", touchAction: "pan-y" }}>
       <Canvas
         shadows
         frameloop="always"
         dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: "low-power" }}
+        style={{ touchAction: "pan-y" }}
         camera={{
           fov: 45,
           near: 0.1,
@@ -63,11 +29,11 @@ const EarthCanvas = () => {
       >
         <Suspense fallback={<CanvasLoader />}>
           <OrbitControls
-            enabled={allowRotate}
             autoRotate
             enableZoom={false}
             enablePan={false}
-            enableRotate={allowRotate}
+            enableRotate
+            touches={{ ONE: null, TWO: THREE.TOUCH.ROTATE }}
             enableDamping
             dampingFactor={0.05}
             maxPolarAngle={Math.PI / 2}
