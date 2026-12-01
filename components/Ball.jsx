@@ -1,6 +1,5 @@
-
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense } from 'react';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
 const Ball = (props) => {
@@ -31,23 +30,10 @@ const Ball = (props) => {
 };
 
 const BallCanvas = ({ technologies }) => {
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
-
-  useEffect(() => {
-    const checkTouch = () => {
-      setIsTouchDevice(
-        window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window
-      );
-    };
-    checkTouch();
-    window.addEventListener('resize', checkTouch);
-    return () => window.removeEventListener('resize', checkTouch);
-  }, []);
-
   return (
     <div className="relative touch-pan-y">
       <Canvas
-        frameloop="demand"
+        frameloop="always"
         dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: 'low-power' }}
         style={{
@@ -55,15 +41,12 @@ const BallCanvas = ({ technologies }) => {
           inset: 0,
           width: '100%',
           height: '100%',
+          pointerEvents: 'none',
           touchAction: 'pan-y',
         }}
       >
         <View.Port />
-        <OrbitControls
-          enableZoom={false}
-          enablePan={false}
-          enableRotate={!isTouchDevice}
-        />
+        <OrbitControls enableZoom={false} enablePan={false} />
       </Canvas>
 
       <div className="flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
