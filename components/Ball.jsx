@@ -29,28 +29,27 @@ const Ball = (props) => {
     );
 };
 const BallCanvas = ({ technologies }) => {
-    const [eventSource, setEventSource] = useState(null);
 
     return (
-        <div ref={setEventSource} className='relative'>
-            {eventSource && (
-                <Canvas
-                    eventSource={eventSource}
-                    frameloop='always'
-                    dpr={[1, 1.25]}
-                    gl={{ antialias: false, powerPreference: 'low-power' }}
-                    style={{
-                        position: 'absolute',
-                        inset: 0,
-                        width: '100%',
-                        height: '100%',
-                        pointerEvents: 'none',
-                    }}
-                >
-                    <View.Port />
-                    <OrbitControls domElement={eventSource} enableZoom={false} />
-                </Canvas>
-            )}
+        <div className='relative'>
+
+            <Canvas
+                eventSource={eventSource}
+                frameloop='always'
+                dpr={[1, 1.25]}
+                gl={{ antialias: false, powerPreference: 'low-power' }}
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    pointerEvents: 'none',
+                }}
+            >
+                <View.Port />
+                <OrbitControls domElement={eventSource} enableZoom={false} />
+            </Canvas>
+
             <div className='flex flex-row flex-wrap justify-center gap-10'>
                 {technologies.map((technology) => (
                     <View className='h-60 w-60' key={technology.name}>
