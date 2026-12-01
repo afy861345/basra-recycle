@@ -33,7 +33,7 @@ const BallCanvas = ({ technologies }) => {
   return (
     <div className="relative touch-pan-y">
       <Canvas
-        frameloop="demand"
+        frameloop="always"
         dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: 'low-power' }}
         style={{
@@ -42,7 +42,7 @@ const BallCanvas = ({ technologies }) => {
           width: '100%',
           height: '100%',
           touchAction: 'pan-y',
-          zIndex: 0,
+          zIndex: 10,
         }}
       >
         <View.Port />
