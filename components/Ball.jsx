@@ -1,5 +1,6 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense } from 'react';
+import { Suspense, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
 const Ball = (props) => {
@@ -30,8 +31,41 @@ const Ball = (props) => {
 };
 
 const BallCanvas = ({ technologies }) => {
+  const [orbitEnabled, setOrbitEnabled] = useState(true);
+  const startPos = useRef({ x: 0, y: 0 });
+
+  const handleTouchStart = (e) => {
+    if (e.touches.length === 1) {
+      startPos.current = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+      };
+      setOrbitEnabled(true);
+    }
+  };
+
+  const handleTouchMove = (e) => {
+    if (e.touches.length !== 1) return;
+    const dx = Math.abs(e.touches[0].clientX - startPos.current.x);
+    const dy = Math.abs(e.touches[0].clientY - startPos.current.y);
+
+    // If the finger moves mostly vertically, release OrbitControls so page scroll wins
+    if (dy > dx && dy > 8) {
+      setOrbitEnabled(false);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    setOrbitEnabled(true);
+  };
+
   return (
-    <div className="relative touch-pan-y">
+    <div
+      className="relative touch-pan-y"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
       <Canvas
         frameloop="demand"
         dpr={[1, 1.25]}
@@ -45,7 +79,15 @@ const BallCanvas = ({ technologies }) => {
         }}
       >
         <View.Port />
-        <OrbitControls enableZoom={false} enablePan={false} />
+        <OrbitControls
+          enabled={orbitEnabled}
+          enableZoom={false}
+          enablePan={false}
+          touches={{
+            ONE: THREE.TOUCH.ROTATE,
+            TWO: THREE.TOUCH.DOLLY_ROTATE,
+          }}
+        />
       </Canvas>
 
       <div className="flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
