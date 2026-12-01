@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
 const Ball = (props) => {
