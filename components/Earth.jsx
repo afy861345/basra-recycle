@@ -63,6 +63,7 @@ const EarthCanvas = () => {
       >
         <Suspense fallback={<CanvasLoader />}>
           <OrbitControls
+            enabled={allowRotate}
             autoRotate
             enableZoom={false}
             enablePan={false}
