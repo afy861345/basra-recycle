@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment, OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import CanvasLoader from "./Loading";
@@ -14,19 +14,6 @@ const Earth = () => {
 };
 
 const EarthCanvas = () => {
-  const [isTouch, setIsTouch] = useState(false);
-
-  useEffect(() => {
-    const updateTouch = () => {
-      setIsTouch(
-        window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window
-      );
-    };
-    updateTouch();
-    window.addEventListener("resize", updateTouch);
-    return () => window.removeEventListener("resize", updateTouch);
-  }, []);
-
   return (
     <Canvas
       shadows
@@ -35,7 +22,6 @@ const EarthCanvas = () => {
       gl={{ antialias: false, powerPreference: "low-power" }}
       style={{
         touchAction: "pan-y",
-        pointerEvents: isTouch ? "none" : "auto",
       }}
       camera={{
         fov: 45,
@@ -48,6 +34,10 @@ const EarthCanvas = () => {
         <OrbitControls
           autoRotate
           enableZoom={false}
+          enablePan={false}
+          enableRotate
+          enableDamping
+          dampingFactor={0.05}
           maxPolarAngle={Math.PI / 2}
           minPolarAngle={Math.PI / 2}
         />
