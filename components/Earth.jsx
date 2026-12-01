@@ -14,15 +14,17 @@ const EarthCanvas = () => {
   const [isTouch, setIsTouch] = useState(false);
   const [canRotateOnMobile, setCanRotateOnMobile] = useState(false);
 
-  useEffect(() => {
-    const checkTouch = () => {
-      setIsTouch(window.matchMedia("(pointer: coarse)").matches);
-    };
-    checkTouch();
-    window.addEventListener("resize", checkTouch);
-    return () => window.removeEventListener("resize", checkTouch);
-  }, []);
 
+  useEffect(() => {
+    const updateTouch = () => {
+      setIsTouch(
+        window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window
+      );
+    };
+    updateTouch();
+    window.addEventListener("resize", updateTouch);
+    return () => window.removeEventListener("resize", updateTouch);
+  }, []);
   const rotateActive = !isTouch || canRotateOnMobile;
 
   return (
