@@ -1,9 +1,9 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense } from 'react';
+import { Suspense, useRef } from 'react';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
-const Ball = (props) => {
-  const [decal] = useTexture([props.imgUrl]);
+const Ball = ({ imgUrl }) => {
+  const [decal] = useTexture([imgUrl]);
 
   return (
     <Float speed={1.2} rotationIntensity={0.75} floatIntensity={0.6}>
@@ -30,29 +30,40 @@ const Ball = (props) => {
 };
 
 const BallCanvas = ({ technologies }) => {
+  const containerRef = useRef(null);
+
   return (
-    <div className="relative touch-pan-y">
+    <div ref={containerRef} className="relative touch-pan-y">
       <Canvas
+        eventSource={containerRef}
         frameloop="always"
         dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: 'low-power' }}
         style={{
-          position: 'absolute',
+          position: 'fixed',
           inset: 0,
-          width: '100%',
-          height: '100%',
-          zIndex: 10,
+          width: '100vw',
+          height: '100vh',
+          pointerEvents: 'none',
+          zIndex: 1,
         }}
       >
         <View.Port />
-        <OrbitControls enableZoom={false} enablePan={false} enableRotate = {true} />
       </Canvas>
 
       <div className="relative z-10 flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
         {technologies.map((technology) => (
-          <View className="h-60 w-60 touch-pan-y" key={technology.name}>
+          <View
+            key={technology.name}
+            className="h-60 w-60 cursor-grab active:cursor-grabbing"
+          >
             <Suspense fallback={null}>
               <Ball imgUrl={technology.icon} />
+              <OrbitControls
+                enableZoom={false}
+                enablePan={false}
+                enableRotate
+              />
             </Suspense>
           </View>
         ))}
