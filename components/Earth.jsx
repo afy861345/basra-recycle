@@ -1,7 +1,6 @@
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment, OrbitControls, Preload, useGLTF } from "@react-three/drei";
-import { TOUCH } from "three";
 import CanvasLoader from "./Loading";
 
 
@@ -15,6 +14,19 @@ const Earth = () => {
 };
 
 const EarthCanvas = () => {
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    const updateTouch = () => {
+      setIsTouch(
+        window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window
+      );
+    };
+    updateTouch();
+    window.addEventListener("resize", updateTouch);
+    return () => window.removeEventListener("resize", updateTouch);
+  }, []);
+  alert(isTouch)
   return (
     <Canvas
       shadows
