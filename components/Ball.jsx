@@ -45,6 +45,7 @@ const BallCanvas = ({ technologies }) => {
           width: '100vw',
           height: '100vh',
           pointerEvents: 'none',
+          touchAction: 'pan-y',
           zIndex: 1,
         }}
       >
