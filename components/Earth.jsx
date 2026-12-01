@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import * as THREE from "three";
+import { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment, OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import CanvasLoader from "./Loading";
@@ -12,14 +11,51 @@ const Earth = () => {
 };
 
 const EarthCanvas = () => {
+  const [isTouch, setIsTouch] = useState(false);
+  const [canRotateOnMobile, setCanRotateOnMobile] = useState(false);
+
+  useEffect(() => {
+    const checkTouch = () => {
+      setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+    };
+    checkTouch();
+    window.addEventListener("resize", checkTouch);
+    return () => window.removeEventListener("resize", checkTouch);
+  }, []);
+
+  const rotateActive = !isTouch || canRotateOnMobile;
+
   return (
-    <div style={{ width: "100%", height: "100%", touchAction: "pan-y" }}>
+    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+      {isTouch && (
+        <button
+          type="button"
+          onClick={() => setCanRotateOnMobile((prev) => !prev)}
+          style={{
+            position: "absolute",
+            top: 10,
+            right: 10,
+            zIndex: 10,
+            padding: "6px 12px",
+            borderRadius: "8px",
+            border: "1px solid rgba(255,255,255,0.25)",
+            background: canRotateOnMobile ? "#2563eb" : "rgba(15,23,42,0.75)",
+            color: "#fff",
+            fontSize: "12px",
+          }}
+        >
+          {canRotateOnMobile ? "Done Rotating" : "Rotate 3D"}
+        </button>
+      )}
+
       <Canvas
         shadows
         frameloop="always"
         dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: "low-power" }}
-        style={{ touchAction: "pan-y" }}
+        style={{
+          pointerEvents: rotateActive ? "auto" : "none",
+        }}
         camera={{
           fov: 45,
           near: 0.1,
@@ -32,8 +68,7 @@ const EarthCanvas = () => {
             autoRotate
             enableZoom={false}
             enablePan={false}
-            enableRotate
-            touches={{ ONE: null, TWO: THREE.TOUCH.ROTATE }}
+            enableRotate={rotateActive}
             enableDamping
             dampingFactor={0.05}
             maxPolarAngle={Math.PI / 2}
