@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useRef } from 'react';
+import { Suspense, useRef, useEffect, useState } from 'react';
 import { Decal, Float, OrbitControls, View, useTexture } from '@react-three/drei';
 
 const Ball = ({ imgUrl }) => {
@@ -31,12 +31,28 @@ const Ball = ({ imgUrl }) => {
 
 const BallCanvas = ({ technologies }) => {
   const containerRef = useRef(null);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
 
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) setHasEnteredView(true);
+      },
+      { rootMargin: '150px 0px' }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div ref={containerRef} className="relative touch-pan-y">
       <Canvas
         eventSource={containerRef}
-        frameloop="always"
+        frameloop={isInView ? 'always' : 'never'}
         dpr={[1, 1.25]}
         gl={{ antialias: false, powerPreference: 'low-power' }}
         style={{
