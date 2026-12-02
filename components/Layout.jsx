@@ -5,11 +5,7 @@ import { UserContext } from "../context/UserContext";
 import HeaderLogo3D from "./HeaderLogo3D";
 import Navbar from "./Navbar";
 const Layout = ({ children }) => {
-    const { user, logout, userId } = useContext(UserContext);
-
-    const isAdmin = ["admin", "superuser"].includes(user?.role);
-    const clinicId = 17;
-
+    
     return (
         <div className="h-dvh flex flex-col overflow-hidden">
             {/* Header */}

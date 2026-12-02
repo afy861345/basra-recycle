@@ -9,7 +9,7 @@ function True3DLogo() {
 
     useFrame((_, delta) => {
         if (logoRef.current) {
-            logoRef.current.rotation.y += delta * 0.6
+            logoRef.current.rotation.y += delta * 0.5
         }
     })
 
@@ -18,7 +18,7 @@ function True3DLogo() {
         <group ref={logoRef}>
             <Center>
                 {/* Adjust the 3rd number (Z) slightly until it faces straight forward */}
-                <primitive object={scene} scale={17} rotation={[Math.PI / 6, -Math.PI / 4, 0]} />
+                <primitive object={scene} scale={17} rotation={[Math.PI / 9, -Math.PI / 4, 0]} />
 
             </Center>
             <Sparkles
@@ -46,7 +46,6 @@ export default function HeaderLogo3D() {
                 dpr={[1, 1.25]}
                 gl={{ antialias: false, powerPreference: "low-power" }}
             >
-                <OrbitControls enableRotate />
                 <ambientLight intensity={0.7} />
                 <directionalLight position={[5, 5, 5]} intensity={1.5} />
                 <Environment preset="city" />
