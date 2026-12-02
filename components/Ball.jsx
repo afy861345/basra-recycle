@@ -49,7 +49,7 @@ const BallCanvas = ({ technologies }) => {
           zIndex: 1,
         }}
       >
-        <View.Port className="px-20"/>
+        <View.Port className="px-100"/>
       </Canvas>
 
       <div className="relative z-10 flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
