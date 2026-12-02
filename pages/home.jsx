@@ -12,7 +12,7 @@ const Home = () => {
       <div className="-mx-3 -my-3 sm:-mx-4 sm:-my-4">
         <Hero />
         <Vision />
-        <Contact/>
+       
         {/* <Products />
         
         <Experience/>
