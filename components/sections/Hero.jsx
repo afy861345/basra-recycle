@@ -29,7 +29,7 @@ const Hero = () => {
   return (
     <section
       dir="rtl"
-      className="relative h-[90vh] md:h-[80vh] min-h-[20rem] w-full overflow-hidden bg-black"
+      className="relative h-[90dvh] md:h-[80dvh] min-h-[20rem] w-full overflow-hidden bg-black"
     >
       {/* Full-bleed video across all screen sizes */}
       <video
