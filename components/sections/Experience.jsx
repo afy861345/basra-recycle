@@ -4,7 +4,7 @@ import BallCanvas from "../Ball";
 
 const Tech = () => {
   return (
-    <div classNmae="my-20">
+    <div className="my-20">
       <BallCanvas technologies={technologies} />
     </div>
   );
