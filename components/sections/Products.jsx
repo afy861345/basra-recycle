@@ -64,7 +64,7 @@ const Products = () => {
             aria-labelledby="products-heading"
             className="relative flex min-h-screen w-full flex-col items-center px-4 py-16 text-center sm:px-6"
         >
-            <motion.div variants={textVariant()} className="mb-4">
+            <motion.div variants={textVariant()} animate="show" className="mb-4">
                 <p className="text-sm font-semibold tracking-[0.2em] text-emerald-300">
                     مراحل تقدم مشروعنا
                 </p>
