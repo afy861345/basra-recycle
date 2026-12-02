@@ -53,13 +53,13 @@ const BallCanvas = ({ technologies }) => {
         <View.Port />
       </Canvas>
 
-      <div className="relative z-10 flex flex-row flex-wrap justify-center gap-12 touch-pan-y">
+      <div className="relative z-10 flex flex-row flex-wrap justify-center gap-8 touch-pan-y">
         {technologies.map((technology) => (
           <div
             key={technology.name}
             className="flex h-60 w-60 items-center justify-center touch-pan-y"
           >
-            <View className="h-36 w-36 cursor-grab active:cursor-grabbing touch-pan-y">
+            <View className="h-40 w-40 cursor-grab active:cursor-grabbing touch-pan-y">
               <Suspense fallback={null}>
                 <Ball imgUrl={technology.icon} />
                 <OrbitControls
