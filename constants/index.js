@@ -84,7 +84,7 @@ export const technologies = [
   },
 ];
 
-export const experiences = [
+export const milestones = [
   {
     title: "React.js Developer",
     company_name: "Starbucks",
