@@ -11,7 +11,6 @@ const ServiceCard = ({ index, title, icon }) => (
     }} className='xs:w-[250px] w-full'>
         <motion.div
             variants={fadeIn("right", "spring", index * 0.5, 0.75)}
-            initial='hidden' whileInView='show'
 
             className='w-full  p-[1px] rounded-[20px] shadow-card'
         >
@@ -33,13 +32,13 @@ const ServiceCard = ({ index, title, icon }) => (
 );
 const Vision = () => {
     return (
-        <section id="about"
+        <section
             aria-labelledby="vision-heading"
-            className="flex min-h-screen w-full flex-col gap-8px-4 py-8"
+            className="flex min-h-[80vh] w-full flex-col gap-8px-4 py-8"
         >
             <motion.div
                 variants={textVariant(0.5)}
-                
+
                 className="rounded-xl bg-amber-600 p-6 text-white shadow-lg mb-10"
             >
 
@@ -57,11 +56,11 @@ const Vision = () => {
                 </motion.p>
 
             </motion.div>
-           <div className="mx-auto grid grid-cols-1 xs:gap-6 xs:grid-cols-1 sm:gap-6 sm:grid-cols-2 md:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
-             {services.map((service, index) => (
-                <ServiceCard key={service.title} index={index} title={service.title} icon={service.icon} />
-            ))}
-           </div>
+            <div className="mx-auto grid grid-cols-1 xs:gap-6 xs:grid-cols-1 sm:gap-6 sm:grid-cols-2 md:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+                {services.map((service, index) => (
+                    <ServiceCard key={service.title} index={index} title={service.title} icon={service.icon} />
+                ))}
+            </div>
         </section>
     );
 }

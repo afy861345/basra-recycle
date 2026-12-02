@@ -11,8 +11,10 @@ const Home = () => {
     <Layout>
       <div className="-mx-3 -my-3 sm:-mx-4 sm:-my-4">
         <Hero />
-        {/* <Products />
         <Vision />
+        <Contact/>
+        {/* <Products />
+        
         <Experience/>
         <Contact/>
         <StarsCanvas/> */}
