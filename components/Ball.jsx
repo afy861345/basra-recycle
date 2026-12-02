@@ -42,31 +42,34 @@ const BallCanvas = ({ technologies }) => {
         style={{
           position: 'fixed',
           inset: 0,
-          width: '100vw',
-          height: '100vh',
+          width: '100dvw',
+          height: '100dvh',
           pointerEvents: 'none',
           touchAction: 'pan-y',
           zIndex: 1,
+
         }}
       >
-        <View.Port/>
+        <View.Port />
       </Canvas>
 
-      <div className="relative z-10 flex flex-row flex-wrap justify-center gap-10 touch-pan-y ">
+      <div className="relative z-10 flex flex-row flex-wrap justify-center gap-12 touch-pan-y">
         {technologies.map((technology) => (
-          <View
+          <div
             key={technology.name}
-            className="h-60 w-60 cursor-grab active:cursor-grabbing touch-pan-y mx-20"
+            className="flex h-60 w-60 items-center justify-center touch-pan-y"
           >
-            <Suspense fallback={null}>
-              <Ball imgUrl={technology.icon} />
-              <OrbitControls
-                enableZoom={false}
-                enablePan={false}
-                enableRotate
-              />
-            </Suspense>
-          </View>
+            <View className="h-36 w-36 cursor-grab active:cursor-grabbing touch-pan-y">
+              <Suspense fallback={null}>
+                <Ball imgUrl={technology.icon} />
+                <OrbitControls
+                  enableZoom={false}
+                  enablePan={false}
+                  enableRotate
+                />
+              </Suspense>
+            </View>
+          </div>
         ))}
       </div>
     </div>
