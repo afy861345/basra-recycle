@@ -50,25 +50,26 @@ const BallCanvas = ({ technologies }) => {
   }, []);
   return (
     <div ref={containerRef} className="relative touch-pan-y">
-      <Canvas
-        eventSource={containerRef}
-        frameloop={isInView ? 'always' : 'never'}
-        dpr={[1, 1.25]}
-        gl={{ antialias: false, powerPreference: 'low-power' }}
-        style={{
-          position: 'fixed',
-          inset: 0,
-          width: '100dvw',
-          height: '100dvh',
-          pointerEvents: 'none',
-          touchAction: 'pan-y',
-          zIndex: 1,
+      {hasEnteredView && (
+        <Canvas
+          eventSource={containerRef}
+          frameloop={isInView ? 'always' : 'never'}
+          dpr={[1, 1.25]}
+          gl={{ antialias: false, powerPreference: 'low-power' }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            width: '100dvw',
+            height: '100dvh',
+            pointerEvents: 'none',
+            touchAction: 'pan-y',
+            zIndex: 1,
 
-        }}
-      >
-        <View.Port />
-      </Canvas>
-
+          }}
+        >
+          <View.Port />
+        </Canvas>
+      )}
       <div className="relative z-10 flex flex-row flex-wrap justify-center gap-8 touch-pan-y">
         {technologies.map((technology) => (
           <div
