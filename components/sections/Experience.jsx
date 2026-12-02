@@ -1,10 +1,12 @@
-import StartWrapper  from "../../components/hoc/SectionWrapper";
+import StartWrapper from "../../components/hoc/SectionWrapper";
 import { technologies } from "../../constants/index";
 import BallCanvas from "../Ball";
 
 const Tech = () => {
   return (
-    <BallCanvas technologies={technologies} />
+    <div classNmae="my-20">
+      <BallCanvas technologies={technologies} />
+    </div>
   );
 };
 

@@ -13,10 +13,11 @@ const Home = () => {
         <Hero />
         <Vision />
         <Contact/>
+        <Experience/>
         {/* <Products />
         
-        <Experience/>
-        <Contact/>
+        
+        
         <StarsCanvas/> */}
       </div>
     </Layout>
