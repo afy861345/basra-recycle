@@ -14,11 +14,8 @@ const Home = () => {
         <Vision />
         <Contact/>
         <Experience/>
-        {/* <Products />
-        
-        
-        
-        <StarsCanvas/> */}
+        <Products />
+        <StarsCanvas/>
       </div>
     </Layout>
   )
