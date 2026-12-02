@@ -26,7 +26,7 @@ const EarthCanvas = () => {
         setIsInView(entry.isIntersecting);
         if (entry.isIntersecting) setHasEnteredView(true);
       },
-      { rootMargin: "0px 0px" }
+      { rootMargin: "150px 0px" }
     );
 
     observer.observe(container);
