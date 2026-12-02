@@ -122,7 +122,7 @@ const BallCanvas = ({ technologies }) => {
         {technologies.map((technology, index) => (
           <div
             key={technology.name}
-            className="flex h-40 w-40 items-center justify-center touch-pan-y"
+            className="flex h-40 w-40 md:h-60 md:w-60 items-center justify-center touch-pan-y"
           >
             <View className="h-40 w-40 cursor-grab active:cursor-grabbing touch-pan-y">
               <Suspense fallback={null}>
