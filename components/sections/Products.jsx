@@ -1,15 +1,22 @@
 import { motion } from "framer-motion";
 import StarWrapper from "../hoc/SectionWrapper";
+import { textVariant } from "../../src/utils";
+
 const Products = () => {
     return (
         <section id="types"
             aria-labelledby="products-heading"
-            className="flex h-screen min-h-[16rem] w-full flex-col items-center justify-center px-4 text-center relative"
+            className="flex min-h-screen w-full flex-col items-center px-4 text-center relative"
         >
-            <h2 id="products-heading" className="text-3xl font-bold text-slate-900 sm:text-4xl">
-                Products
-            </h2>
-            <div className='absolute bottom-32 sm:bottom-40 flex justify-center items-center'>
+            <motion.div variants={textVariant()}>
+                <p className={`text-3xl text-center`}>
+                    مراحل تقدم مشروعنا
+                </p>
+                <h2 className={`text-4xl font-bold text-center my-5`}>
+                    خبراتنا
+                </h2>
+            </motion.div>
+            <div className='absolute bottom-5 sm:bottom-10 flex justify-center items-center'>
                 <a href='#about'>
                     <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex items-start justify-center p-2'>
                         <motion.div
