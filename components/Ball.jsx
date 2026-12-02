@@ -49,14 +49,14 @@ const BallCanvas = ({ technologies }) => {
           zIndex: 1,
         }}
       >
-        <View.Port className="px-100"/>
+        <View.Port/>
       </Canvas>
 
-      <div className="relative z-10 flex flex-row flex-wrap justify-center gap-10 touch-pan-y">
+      <div className="relative z-10 flex flex-row flex-wrap justify-center gap-10 touch-pan-y ">
         {technologies.map((technology) => (
           <View
             key={technology.name}
-            className="h-60 w-60 cursor-grab active:cursor-grabbing"
+            className="h-60 w-60 cursor-grab active:cursor-grabbing touch-pan-y mx-20"
           >
             <Suspense fallback={null}>
               <Ball imgUrl={technology.icon} />
