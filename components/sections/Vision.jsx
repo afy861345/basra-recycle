@@ -20,7 +20,7 @@ const ServiceCard = ({ index, title, icon }) => (
                 <img
                     src={icon}
                     alt='web-development'
-                    className='w-16 h-16 object-contain'
+                    className='w-22 h-22 object-contain'
                 />
 
                 <h3 className='text-white text-[20px] font-bold text-center'>
@@ -39,20 +39,16 @@ const Vision = () => {
             <motion.div
                 variants={textVariant(0.5)}
 
-                className="rounded-xl bg-amber-600 p-6 text-white shadow-lg mb-10"
+                className="rounded-xl bg-amber-600 p-6 text-white shadow-lg mb-10 text-right"
             >
 
-                <p className="text-xl font-semibold">Introduction</p>
+                <p className="text-3xl text-black font-semibold">المقدمة</p>
 
                 <motion.p
                     variants={fadeIn("right", "tween", 1, 0.75)}
-                    className="mt-4 max-w-3xl text-[17px] leading-[30px] text-amber-50"
+                    className="mt-4 max-w-3xl text-[17px] leading-[30px] text-amber-50 ml-auto"
                 >
-                    I'm a skilled software developer with experience in TypeScript and
-                    JavaScript, and expertise in frameworks like React, Node.js, and
-                    Three.js. I'm a quick learner and collaborate closely with clients to
-                    create efficient, scalable, and user-friendly solutions that solve
-                    real-world problems. Let's work together to bring your ideas to life!
+                    إعادة التدوير وإنتاج الطاقة بالبصرة صارن من أهم الحلول العملية حتى نخلص من مشكلة تراكم النفايات ونعالج أزمة الكهرباء بنفس الوقت. البصرة مدينة كبيرة وبها كثافة سكانية ونشاط نفطي وصناعي ضخم، وهذا يخلي كميات النفايات اليومية كلش جبيرة، فبدل ما تنحرق عشوائياً وتلوث الجو والماي، نكدر نستثمرها بمحطات حديثة لفرز البلاستيك والمعادن والورق، ونحوّل النفايات العضوية والباقية إلى طاقة كهربائية أو غاز حيوي نظيف. هذا التوجه مو بس ينظف شوارع البصرة ويقلل الانبعاثات والتلوث البيئي، وإنما يوفّر مصدر طاقة إضافي يدعم الشبكة الوطنية ويخلق فرص عمل هواية للشباب بمجالات الفرز والصيانة والتشغيل.
                 </motion.p>
 
             </motion.div>

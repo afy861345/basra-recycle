@@ -28,24 +28,20 @@ export const navLinks = [
 
 export const services = [
   {
-    title: "Web Developer",
+    title: "إعادة تدوير النفايات",
     icon: "/assets/review1.png",
-
   },
   {
-    title: "React Native Developer",
+    title: "تحويل النفايات إلى طاقة",
     icon: "/assets/review2.png",
-
   },
   {
-    title: "Backend Developer",
+    title: "إنتاج الطاقة النظيفة والمتجددة",
     icon: "/assets/review3.png",
-
   },
   {
-    title: "Content Creator",
+    title: "الاستدامة وإدارة الموارد البيئية",
     icon: "/assets/review4.png",
-
   },
 ];
 
