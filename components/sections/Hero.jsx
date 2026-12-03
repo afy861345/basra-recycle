@@ -28,6 +28,7 @@ const Hero = () => {
 
   return (
     <section
+      id="home"
       dir="rtl"
       className="relative h-[90dvh] md:h-[80dvh] min-h-[20rem] w-full overflow-hidden bg-black"
     >
