@@ -54,7 +54,7 @@ const Navbar = () => {
                     <div className="flex min-w-0 items-center gap-2 sm:gap-4">
                         <Link to="/" className="flex shrink-0 items-center gap-2 transition hover:opacity-90">
                             <HeaderLogo3D />
-                            <span className="font-semibold hover:underline">Home</span>
+                            <span className="font-semibold hover:underline">Hoome</span>
                         </Link>
 
                         {isAdmin ? (
